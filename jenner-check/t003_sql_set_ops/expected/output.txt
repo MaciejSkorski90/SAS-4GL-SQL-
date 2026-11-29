@@ -1,0 +1,46 @@
+                                                       EXCEPT ALL                  09:54 Sunday, November 29, 2026     1
+
+      id  name        score1    score2    score3  gender
+----------------------------------------------------------
+       2  Bartek          65        70        58  m
+       4  Damian          55        61        49  m
+                                                       INTERSECT                   09:54 Sunday, November 29, 2026     2
+
+      id  name        score1    score2    score3  gender
+----------------------------------------------------------
+       1  Anna            78        82        91  f
+       3  Celina          90        88        95  f
+                                                      OUTER UNION                  09:54 Sunday, November 29, 2026     3
+
+      id  name        score1    score2    score3  gender          id  name        score1    score2    score3  gender
+----------------------------------------------------------------------------------------------------------------------
+       1  Anna            78        82        91  f                .                   .         .         .
+       2  Bartek          65        70        58  m                .                   .         .         .
+       3  Celina          90        88        95  f                .                   .         .         .
+       4  Damian          55        61        49  m                .                   .         .         .
+       .                   .         .         .                   1  Anna            78        82        91  f
+       .                   .         .         .                   2  Bartek          60        62        58  m
+       .                   .         .         .                   3  Celina          90        88        95  f
+       .                   .         .         .                   5  Ewa             72        75        80  f
+                                                    OUTER UNION CORR               09:54 Sunday, November 29, 2026     4
+
+      id  name        score1    score2    score3  gender
+----------------------------------------------------------
+       1  Anna            78        82        91  f
+       2  Bartek          65        70        58  m
+       3  Celina          90        88        95  f
+       4  Damian          55        61        49  m
+       1  Anna            78        82        91  f
+       2  Bartek          60        62        58  m
+       3  Celina          90        88        95  f
+       5  Ewa             72        75        80  f
+                                                      match merge                  09:54 Sunday, November 29, 2026     5
+
+                              Obs    id    name      score1    score2    score3    gender
+
+                               1      1    Anna        78        82        91        f
+                               2      2    Bartek      60        62        58        m
+                               3      3    Celina      90        88        95        f
+                               4      4    Damian      55        61        49        m
+                               5      5    Ewa         72        75        80        f
+

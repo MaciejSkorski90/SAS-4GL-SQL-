@@ -1,0 +1,50 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* sample input for the script's score_data table */
+3          data score_data;
+4            input id name $ score1 score2 score3;
+5            datalines;
+12         ;
+13         run;
+NOTE: DATA WORK.SCORE_DATA
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set WORK.SCORE_DATA has 6 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+14
+15         /*macro examples*/
+16         /**/
+17         %let state  = Mazowieckie;
+18         title "data for &state";
+19
+20         /**/
+21         %macro print;
+22            proc print data = data1;
+23            title 'input data';
+24            run;
+25         %mend print;
+26
+27         /**/
+28         %macro data1;
+29            data
+30         %mend data1;
+31
+32         /**/
+33         %macro score_avg(score_var= );
+34            proc means data = score_data mean MAXDEC = 3;
+35               var &score_var;
+36            run;
+37         %mend score_avg;
+38
+39         %score_avg(score_var= score1)
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+40         %score_avg(score_var= score2)
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+41         %score_avg(score_var= score3)
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.

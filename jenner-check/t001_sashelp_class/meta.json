@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_sashelp_class",
+  "source_file": "sashelp.class.sas",
+  "source_blob_sha": "cd8207ed95c57917a371c90137a6dfb4da096702",
+  "source_commit": "6852f7c16ca148aa9d4d84f41d42e294f065552f",
+  "notes": "PROC SQL copy of sashelp.class into WORK.TABLE1 and a select; script unmodified."
+}

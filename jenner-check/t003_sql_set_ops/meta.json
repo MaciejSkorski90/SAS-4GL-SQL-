@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_sql_set_ops",
+  "source_file": "proc_sql_example_2.sas",
+  "source_blob_sha": "5ba39a13a908c0929304a10494b0672a80af4241",
+  "source_commit": "6852f7c16ca148aa9d4d84f41d42e294f065552f",
+  "notes": "EXCEPT ALL / INTERSECT / OUTER UNION [CORR] and match-merge section of proc_sql_example_2.sas; the xlsx imports replaced by sample score_data1/score_data2 tables in autoexec."
+}
