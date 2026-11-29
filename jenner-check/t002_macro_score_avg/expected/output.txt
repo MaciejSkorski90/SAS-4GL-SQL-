@@ -1,0 +1,33 @@
+                                                  data for Mazowieckie             09:54 Sunday, November 29, 2026     1
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : score1
+
+                                                              Mean
+                                                      ------------
+                                                            74.000
+                                                      ------------
+
+                                                  data for Mazowieckie             09:54 Sunday, November 29, 2026     2
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : score2
+
+                                                              Mean
+                                                      ------------
+                                                            75.833
+                                                      ------------
+
+                                                  data for Mazowieckie             09:54 Sunday, November 29, 2026     3
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : score3
+
+                                                              Mean
+                                                      ------------
+                                                            76.833
+                                                      ------------
+

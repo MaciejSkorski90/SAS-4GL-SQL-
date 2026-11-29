@@ -1,0 +1,113 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* sample input for the score_data1 / score_data2 tables */
+3          data score_data1;
+4            input id name $ score1 score2 score3 gender $;
+5            datalines;
+10         ;
+11         run;
+NOTE: DATA WORK.SCORE_DATA1
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set WORK.SCORE_DATA1 has 4 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+12         data score_data2;
+13           input id name $ score1 score2 score3 gender $;
+14           datalines;
+19         ;
+20         run;
+NOTE: DATA WORK.SCORE_DATA2
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set WORK.SCORE_DATA2 has 4 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+21
+22         /*EXCEPT zwraca wiersze, które wynikają z pierwszego zapytania, ale nie z drugiego zapytania*/
+23         proc sql;
+24            title 'EXCEPT ALL';
+25            select * from score_data1
+26            except all
+27            select * from score_data2;
+28         quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+29
+30         /*INTERSECT zwraca wiersze z pierwszego zapytania, które występują również w drugim*/
+31         proc sql;
+32            title 'INTERSECT';
+33            select * from score_data1
+34            intersect
+35            select * from score_data2;
+36         quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+37
+38         /*OUTER UNION łączy wyniki zapytań (union w pionie, outer union w poziomie)*/
+39         proc sql;
+40            title 'OUTER UNION';
+41            select * from score_data1
+42            outer union
+43            select * from score_data2;
+44         quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+45
+46         /*nakłada kolumny w tej samej pozycji*/
+47         proc sql;
+48            title 'OUTER UNION CORR';
+49            select * from score_data1
+50            outer union CORR
+51            select * from score_data2;
+52         quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+53
+54         /*match merge*/
+55         proc sort data = score_data1;
+56         by id;
+57         run;
+NOTE: PROC SORT data=WORK.SCORE_DATA1
+
+NOTE: There were 4 observations read from the data set WORK.SCORE_DATA1.
+NOTE: The data set WORK.SCORE_DATA1 has 4 observations and 6 variables.
+NOTE: PROC SORT statement used.
+58
+59         proc sort data = score_data2;
+60         by id;
+61         run;
+NOTE: PROC SORT data=WORK.SCORE_DATA2
+
+NOTE: There were 4 observations read from the data set WORK.SCORE_DATA2.
+NOTE: The data set WORK.SCORE_DATA2 has 4 observations and 6 variables.
+NOTE: PROC SORT statement used.
+62
+63         data match_merge;
+64         merge score_data1 score_data2;
+65         by id;
+66         run;
+NOTE: DATA WORK.MATCH_MERGE
+
+
+NOTE: There were 4 observations read from the data set WORK.SCORE_DATA1.
+NOTE: There were 4 observations read from the data set WORK.SCORE_DATA2.
+NOTE: The data set WORK.MATCH_MERGE has 5 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+67
+68         proc print data=match_merge;
+69         title "match merge";
+70         run;
+NOTE: PROC PRINT data=WORK.MATCH_MERGE
+
+NOTE: PROC PRINT completed: 5 observations printed, 6 variables

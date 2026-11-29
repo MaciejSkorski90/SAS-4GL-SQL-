@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_macro_score_avg",
+  "source_file": "simple_macro_examples.sas",
+  "source_blob_sha": "387a5a59b213fc7069ebe2ec2b5915870d740a2f",
+  "source_commit": "6852f7c16ca148aa9d4d84f41d42e294f065552f",
+  "notes": "%score_avg macro running PROC MEANS on three score columns; script unmodified, sample score_data table defined in autoexec."
+}

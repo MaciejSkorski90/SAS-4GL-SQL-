@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-11-29T09:54:30.830674Z",
+  "_captured_run_id": "r_0d1da770a1a146cfa20e1e501dee2884",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.SCORE_DATA1 has 4 observations and 6 variables.",
+    "NOTE: The data set WORK.SCORE_DATA2 has 4 observations and 6 variables.",
+    "NOTE: PROC SQL"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
